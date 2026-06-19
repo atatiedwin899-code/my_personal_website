@@ -1,0 +1,448 @@
+/* --- GLOBAL STYLES & VARIABLE PALETTE --- */
+:root {
+    --primary-color: #007aff;
+    --dark-sidebar: #111417;
+    --light-bg: #f4f6f9;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-dark);
+    display: flex;
+    background-color: #f4f6f9; /* Solid fallback base background color */
+}
+
+/* --- THE BACKGROUND PICTURE SETUP (60% OPACITY LAYER) --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 280px; /* Aligns perfectly where the sidebar menu ends */
+    width: calc(100% - 280px);
+    height: 100vh;
+    background-image: url('/static/images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* CONTROL OPACITY HERE: 0.6 equals exactly 60% visibility */
+    opacity: 0.6; 
+    
+    z-index: -1; /* Pushes the image safely behind all text components and cards */
+    pointer-events: none; /* Prevents the image from intercepting mouse clicks */
+}
+
+.main-content-wrapper {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    min-height: 100vh;
+    padding: 50px 70px;
+    position: relative;
+    
+    /* Applies a clean light translucent tint over your 60% background photo mesh */
+    background: rgba(244, 246, 249, 0.4); 
+}
+
+/* --- SIDEBAR NAV WITH LOGO --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--dark-sidebar);
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 10; /* Ensures sidebar stays firmly on top of background shifts */
+}
+
+.brand-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Custom Image Logo Styling */
+.brand-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 3px solid var(--primary-color);
+}
+
+.brand-section h2 {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.sidebar hr {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 25px;
+}
+
+.nav-menu {
+    list-style: none;
+    flex-grow: 1;
+}
+
+.nav-item {
+    margin-bottom: 8px;
+}
+
+.nav-link {
+    display: block;
+    color: #8a99a8;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.04);
+    transform: translateX(4px);
+}
+
+.nav-link.active {
+    color: white;
+    background-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.25);
+}
+
+/* --- HIGH-CONTRAST HEADER PLATFORMS --- */
+.header-section {
+    background: rgba(255, 255, 255, 0.88); /* Translucent white protective layer */
+    backdrop-filter: blur(8px); /* Frosted glass effect */
+    -webkit-backdrop-filter: blur(8px);
+    padding: 25px 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 40px;
+    box-shadow: var(--card-shadow);
+}
+
+.header-section h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a; /* Extra dark contrast value */
+    margin-bottom: 5px;
+}
+
+/* --- CUSTOM LESSON & SUPPORT CARDS LAYOUT --- */
+.custom-card, .support-article {
+    background: white;
+    border-radius: 12px;
+    padding: 35px;
+    margin-bottom: 35px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* Enhanced title plate styling for high contrast readability */
+.card-title, .article-title {
+    display: inline-block;
+    background: #f1f5f9; /* Distinct accent highlight background */
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: var(--text-dark);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color); /* Direct visual anchor mark */
+}
+
+.card-desc, .article-body {
+    color: #334155;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 0.98rem;
+}
+
+.video-frame {
+    width: 100%;
+    max-height: 420px;
+    border-radius: 8px;
+    background: black;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+/* --- FILES & BUTTONS --- */
+.file-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary-color);
+    padding: 20px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.download-btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.download-btn:hover {
+    background-color: #0062cc;
+}
+
+.footer-text, .article-meta {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.article-meta {
+    margin-top: 15px;
+    text-align: left;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 12px;
+}
+
+/* --- CONSTRUCTIONS PAGES STYLING --- */
+.status-container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.status-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* --- ABOUT ME & PROFILE GRID --- */
+.profile-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.profile-card {
+    flex: 0 0 320px; /* Fixed width for the photo card */
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+}
+
+.profile-img {
+    width: 100%;
+    height: auto;
+    max-width: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.bio-card {
+    flex: 1; /* Takes up the remaining space */
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    box-shadow: var(--card-shadow);
+}
+
+/* --- CONTACT INFO & BADGES --- */
+.contact-list {
+    list-style: none;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.email-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.email-link:hover {
+    text-decoration: underline;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 100px));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.skill-tag {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-left: 3px solid var(--primary-color);
+}
+
+/* --- INTERACTIVE 4-COLUMN DEPT GRID --- */
+.dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.dept-card {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+}
+
+/* Hover Lift Effect on the Block */
+.dept-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 122, 255, 0.12);
+    border-color: var(--primary-color);
+}
+
+.dept-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.dept-card:hover .dept-icon {
+    transform: scale(0.9) translateY(-10px);
+}
+
+.dept-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* --- SLIDING HOVER OVERLAY MENU --- */
+.level-overlay {
+    position: absolute;
+    top: 100%; /* Hidden right underneath the card frame */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(17, 20, 23, 0.96); /* Matching dark theme color */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    transition: top 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Slide up into view on hover */
+.dept-card:hover .level-overlay {
+    top: 0;
+}
+
+/* Level Select Buttons inside Overlay */
+.level-btn {
+    width: 85%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #cbd5e1;
+    padding: 8px 0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+.level-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+/* --- CONTENT CONTAINER DISPLAY LOGIC --- */
+.matrix-content-wrapper {
+    margin-top: 30px;
+}
+
+.dept-panel {
+    display: none; /* Hidden by default until selected */
+}
+
+.level-group {
+    display: none; /* Hidden by default until selected */
+    margin-top: 20px;
+}
+
+/* Dynamic State Active View Alerts */
+.active-view-banner {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--card-shadow);
+}

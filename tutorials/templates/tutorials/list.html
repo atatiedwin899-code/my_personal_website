@@ -1,0 +1,169 @@
+{% extends 'tutorials/base.html' %}
+
+{% block title %}CAD Matrix Hub | Eddy{% endblock %}
+
+{% block content %}
+<div class="header-section">
+    <h1>📐 CAD Departmental Matrix</h1>
+    <p style="color: var(--text-muted);">Hover over any engineering track sector and select a challenge tier level below.</p>
+</div>
+
+<div class="dept-grid">
+    
+    <div class="dept-card">
+        <div class="dept-icon">⚙️</div>
+        <h3>Mechanical</h3>
+        <div class="level-overlay">
+            <button class="level-btn" onclick="showContent('mechanical', 'easy')">Easy</button>
+            <button class="level-btn" onclick="showContent('mechanical', 'intermediate')">Intermediate</button>
+            <button class="level-btn" onclick="showContent('mechanical', 'expert')">Expert</button>
+        </div>
+    </div>
+
+    <div class="dept-card">
+        <div class="dept-icon">🏗️</div>
+        <h3>Civil</h3>
+        <div class="level-overlay">
+            <button class="level-btn" onclick="showContent('civil', 'easy')">Easy</button>
+            <button class="level-btn" onclick="showContent('civil', 'intermediate')">Intermediate</button>
+            <button class="level-btn" onclick="showContent('civil', 'expert')">Expert</button>
+        </div>
+    </div>
+
+    <div class="dept-card">
+        <div class="dept-icon">💧</div>
+        <h3>Water Resources</h3>
+        <div class="level-overlay">
+            <button class="level-btn" onclick="showContent('water_resources', 'easy')">Easy</button>
+            <button class="level-btn" onclick="showContent('water_resources', 'intermediate')">Intermediate</button>
+            <button class="level-btn" onclick="showContent('water_resources', 'expert')">Expert</button>
+        </div>
+    </div>
+
+    <div class="dept-card">
+        <div class="dept-icon">⚡</div>
+        <h3>Electrical</h3>
+        <div class="level-overlay">
+            <button class="level-btn" onclick="showContent('electrical', 'easy')">Easy</button>
+            <button class="level-btn" onclick="showContent('electrical', 'intermediate')">Intermediate</button>
+            <button class="level-btn" onclick="showContent('electrical', 'expert')">Expert</button>
+        </div>
+    </div>
+
+</div>
+
+<div id="status-banner" class="active-view-banner" style="display: none;">
+    <div>
+        <span id="banner-dept-text" style="text-transform: capitalize; color: var(--text-dark);">Department</span> &rarr; 
+        <span id="banner-level-text" style="color: var(--primary-color); text-transform: uppercase; font-size: 0.9rem;">Level</span>
+    </div>
+    <button onclick="clearSelection()" style="background: transparent; border: none; color: var(--text-muted); font-size: 0.85rem; cursor: pointer; font-weight: 600;">✕ Clear View</button>
+</div>
+
+<div class="matrix-content-wrapper">
+
+    <div id="panel-mechanical" class="dept-panel">
+        <div id="mech-easy" class="level-group">
+            {% for tutorial in mechanical %}{% if tutorial.difficulty_level == 'easy' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+        <div id="mech-intermediate" class="level-group">
+            {% for tutorial in mechanical %}{% if tutorial.difficulty_level == 'intermediate' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+        <div id="mech-expert" class="level-group">
+            {% for tutorial in mechanical %}{% if tutorial.difficulty_level == 'expert' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+    </div>
+
+    <div id="panel-civil" class="dept-panel">
+        <div id="civil-easy" class="level-group">
+            {% for tutorial in civil %}{% if tutorial.difficulty_level == 'easy' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+        <div id="civil-intermediate" class="level-group">
+            {% for tutorial in civil %}{% if tutorial.difficulty_level == 'intermediate' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+        <div id="civil-expert" class="level-group">
+            {% for tutorial in civil %}{% if tutorial.difficulty_level == 'expert' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+    </div>
+
+    <div id="panel-water_resources" class="dept-panel">
+        <div id="water_resources-easy" class="level-group">
+            {% for tutorial in water_resources %}{% if tutorial.difficulty_level == 'easy' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+        <div id="water_resources-intermediate" class="level-group">
+            {% for tutorial in water_resources %}{% if tutorial.difficulty_level == 'intermediate' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+        <div id="water_resources-expert" class="level-group">
+            {% for tutorial in water_resources %}{% if tutorial.difficulty_level == 'expert' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+    </div>
+
+    <div id="panel-electrical" class="dept-panel">
+        <div id="electrical-easy" class="level-group">
+            {% for tutorial in electrical %}{% if tutorial.difficulty_level == 'easy' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+        <div id="electrical-intermediate" class="level-group">
+            {% for tutorial in electrical %}{% if tutorial.difficulty_level == 'intermediate' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+        <div id="electrical-expert" class="level-group">
+            {% for tutorial in electrical %}{% if tutorial.difficulty_level == 'expert' %}{% include "tutorials/includes/tutorial_card.html" with tutorial=tutorial %}{% endif %}{% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<div id="empty-notice" class="custom-card" style="text-align: center; border-style: dashed; padding: 50px 20px;">
+    <p style="color: var(--text-muted); font-size: 1.05rem;">Select an engineering department level category tile above to pull items into view.</p>
+</div>
+
+<script>
+function showContent(department, level) {
+    // 1. Hide all department sub-panels completely
+    document.querySelectorAll('.dept-panel').forEach(panel => panel.style.display = 'none');
+    
+    // 2. Hide all sub-level content loops
+    document.querySelectorAll('.level-group').forEach(group => group.style.display = 'none');
+    
+    // 3. Unveil the chosen department panel container
+    const targetPanel = document.getElementById('panel-' + department);
+    targetPanel.style.display = 'block';
+    
+    // 4. Map shortcut identifiers to unveil the specific difficulty loop tier card block
+    let targetId = '';
+    if (department === 'mechanical') targetId = 'mech-' + level;
+    else if (department === 'civil') targetId = 'civil-' + level;
+    else if (department === 'water_resources') targetId = 'water_resources-' + level;
+    else if (department === 'electrical') targetId = 'electrical-' + level;
+    
+    const targetGroup = document.getElementById(targetId);
+    targetGroup.style.display = 'block';
+    
+    // 5. Check if the active level has actual cards to display
+    const fallbackNotice = document.getElementById('empty-notice');
+    if (targetGroup.children.length === 0) {
+        fallbackNotice.innerHTML = `<p style="color: var(--text-muted); font-style: italic;">No active tutorials found for ${department.replace('_', ' ')} inside the ${level} tier directory track.</p>`;
+        fallbackNotice.style.display = 'block';
+    } else {
+        fallbackNotice.style.display = 'none';
+    }
+    
+    // 6. Refresh and activate information context headers banner line
+    document.getElementById('banner-dept-text').innerText = department.replace('_', ' ');
+    document.getElementById('banner-level-text').innerText = level;
+    document.getElementById('status-banner').style.display = 'flex';
+    
+    // Smooth scroll straight down to viewport panels seamlessly
+    document.getElementById('status-banner').scrollIntoView({ behavior: 'smooth' });
+}
+
+function clearSelection() {
+    document.querySelectorAll('.dept-panel').forEach(panel => panel.style.display = 'none');
+    document.querySelectorAll('.level-group').forEach(group => group.style.display = 'none');
+    document.getElementById('status-banner').style.display = 'none';
+    
+    const fallbackNotice = document.getElementById('empty-notice');
+    fallbackNotice.innerHTML = `<p style="color: var(--text-muted); font-size: 1.05rem;">Select an engineering department level category tile above to pull items into view.</p>`;
+    fallbackNotice.style.display = 'block';
+}
+</script>
+{% endblock %}

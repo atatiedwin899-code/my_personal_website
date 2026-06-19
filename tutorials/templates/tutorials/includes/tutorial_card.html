@@ -1,0 +1,39 @@
+<div class="custom-card" style="margin-top: 10px; margin-bottom: 25px;">
+    <h3 class="card-title">{{ tutorial.title }}</h3>
+    <p class="card-desc" style="margin-bottom: 15px;">{{ tutorial.description }}</p>
+    
+    {% if tutorial.allow_video_download %}
+        <video class="video-frame" controls>
+            <source src="{{ tutorial.video_file.url }}" type="video/mp4">
+        </video>
+        <div style="margin-top: -15px; margin-bottom: 25px; text-align: right;">
+            <a href="{{ tutorial.video_file.url }}" class="download-btn" style="padding: 6px 14px; font-size: 0.85rem;" download>📥 Save Video</a>
+        </div>
+    {% else %}
+        <video class="video-frame" controls controlsList="nodownload" oncontextmenu="return false;">
+            <source src="{{ tutorial.video_file.url }}" type="video/mp4">
+        </video>
+    {% endif %}
+
+    {% if tutorial.resource_file %}
+        <div class="file-box">
+            <div>
+                <h4 style="font-size: 1rem; margin-bottom: 4px;">📋 Project Component Link</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Type: <strong>{{ tutorial.get_file_extension|upper }}</strong> asset bundle.</p>
+            </div>
+            <div>
+                {% if tutorial.allow_file_download %}
+                    <a href="{{ tutorial.resource_file.url }}" class="download-btn" download>📥 Download Asset</a>
+                {% else %}
+                    <p style="color: #d9534f; font-size: 0.85rem; font-weight: 600;">🔒 Streaming View Only</p>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+    
+    {% if tutorial.expires_at %}
+        <div style="margin-top: 15px; font-size: 0.8rem; color: #b45309; font-weight: 500;">
+            ⏱️ Timer Remaining: Access pulls on {{ tutorial.expires_at|date:"M d, Y @ H:i" }}
+        </div>
+    {% endif %}
+</div>

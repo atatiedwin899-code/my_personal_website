@@ -1,0 +1,59 @@
+{% extends 'tutorials/base.html' %}
+
+{% block title %}Software Vault | Eddy{% endblock %}
+
+{% block content %}
+<style>
+    .software-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+    .software-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        flex-direction: column;
+    }
+    .software-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .software-body {
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+</style>
+
+<div class="header-section">
+    <h1>💾 Software Resources Vault</h1>
+    <p style="color: var(--text-muted);">Acquire verified installation packages, standalone engines, and patch links directly.</p>
+</div>
+
+<div class="software-grid">
+    {% for item in software_items %}
+        <div class="software-card">
+            <img src="{{ item.image.url }}" alt="{{ item.name }}" class="software-img">
+            <div class="software-body">
+                <h3 class="card-title" style="font-size: 1.25rem;">{{ item.name }}</h3>
+                <p class="card-desc" style="font-size: 0.9rem; flex-grow: 1;">{{ item.description }}</p>
+                <a href="{{ item.download_url }}" class="download-btn" target="_blank" style="text-align: center; margin-top: 15px;">
+                    📥 Download Software
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="custom-card" style="grid-column: 1 / -1; text-align: center; padding: 40px; border-style: dashed;">
+            <p style="color: var(--text-muted);">No software download provisions have been cataloged in the database yet.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'tutorials/base.html' %}
+
+{% block title %}Tech Support | Eddy{% endblock %}
+
+{% block content %}
+<style>
+    .info-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .status-badge { 
+        padding: 4px 10px; 
+        border-radius: 4px; 
+        font-size: 0.75rem; 
+        font-weight: 700; 
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 12px;
+    }
+    /* Color coding based on your admin status selection */
+    .status-badge[data-status="solved"] { background: #def7ec; color: #03543f; }
+    .status-badge[data-status="investigating"] { background: #fef3c7; color: #92400e; }
+    
+    .support-article {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: var(--card-shadow);
+    }
+    .article-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+    .article-body {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #334155;
+        white-space: pre-wrap; /* Respects line breaks and spacing typed in admin */
+    }
+    .article-meta {
+        margin-top: 15px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        border-top: 1px solid #f1f5f9;
+        padding-top: 12px;
+    }
+</style>
+
+<div class="info-container">
+    <div class="header-section">
+        <h1>🛠️ Engineering Support Log & Knowledge Base</h1>
+        <p style="color: var(--text-muted);">Official configuration updates, system workarounds, and software troubleshooting guidelines.</p>
+    </div>
+
+    {% for ticket in tickets %}
+        <div class="support-article">
+            <span class="status-badge" data-status="{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+            
+            <h3 class="article-title">{{ ticket.title }}</h3>
+            
+            <div class="article-body">
+                {{ ticket.description }}
+            </div>
+            
+            <div class="article-meta">
+                Posted by Administration on {{ ticket.uploaded_at|date:"F d, Y @ P" }}
+            </div>
+        </div>
+    {% empty %}
+        <div class="custom-card" style="text-align: center; border-style: dashed; padding: 50px 20px;">
+            <p style="color: var(--text-muted); font-size: 1.05rem;">The administration has not posted any troubleshooting guides or advisories at this time.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

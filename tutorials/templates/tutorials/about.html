@@ -1,0 +1,56 @@
+{% extends 'tutorials/base.html' %}
+{% load static %}
+
+{% block title %}About & Contact | Eddy{% endblock %}
+
+{% block content %}
+<div class="header-section">
+    <h1>👤 Professional Profile</h1>
+    <p style="color: var(--text-muted);">Engineering credentials, core background competencies, and direct contact avenues.</p>
+</div>
+
+<div class="profile-grid">
+    
+    <div class="profile-card">
+        <img src="{% static 'images/profile.jpg' %}" alt="Eddy's Profile Photo" class="profile-img">
+        
+        <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 2px;">Eddy</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-bottom: 15px;">Engineer & Web Developer</p>
+        
+        <hr style="border: 0; height: 1px; background: var(--border-color); margin: 15px 0;">
+        
+        <ul class="contact-list">
+            <li class="contact-item">
+                <span>✉️</span>
+                <a href="mailto:atatiedwin899@gmail.com" class="email-link">alptech@alp.co.ssd</a>
+            </li>
+            <li class="contact-item">
+                <span>📍</span>
+                <span style="color: var(--text-dark);">Available</span>
+            </li>
+            <li class="contact-item">
+                <span>🕒</span>
+                <span style="color: var(--text-muted); font-size: 0.85rem;">Response within 74 Hours</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="bio-card">
+        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; color: var(--text-dark);">About me</h3>
+        <p class="card-desc" style="font-size: 1.05rem; margin-bottom: 20px;">
+            Welcome to my personal portal! I specialize in bridging complex physical engineering systems with modern digital infrastructure. My core focuses lean heavily into structural mechanical blueprinting, computational behavior automation modeling, and back-end structural data engineering.
+        </p>
+        <p class="card-desc" style="font-size: 1.05rem; margin-bottom: 30px;">
+            I built this dynamic web sandbox tool to safely catalog live interactive video tutorials alongside explicit workshop source asset bundles for fellow students, engineering enthusiasts, and colleagues looking to master advanced practical tools.
+        </p>
+
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 15px; color: var(--text-dark);">Core Expertise Focus Areas</h3>
+        <div class="skills-grid">
+            <div class="skill-tag">📐 CAD Parametrics</div>
+            <div class="skill-tag">💻 Django Systems</div>
+            <div class="skill-tag">🔬 FEA Simulations</div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

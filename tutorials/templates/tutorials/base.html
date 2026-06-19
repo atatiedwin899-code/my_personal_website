@@ -1,0 +1,50 @@
+{% load static %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EDDY Workspace{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand-section">
+            <img src="{% static 'images/logo.png' %}" alt="Logo" class="brand-logo">
+            <h2>ALP TECH</h2>
+        </div>
+        
+        <hr>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="/" class="nav-link {% if request.resolver_match.url_name == 'cad_list' %}active{% endif %}">📐 CAD Tutorials</a>
+            </li>
+            <li class="nav-item">
+                <a href="/programming/" class="nav-link {% if request.resolver_match.url_name == 'programming' %}active{% endif %}">💻 Programming</a>
+            </li>
+            <li class="nav-item">
+                <a href="/simulations/" class="nav-link {% if request.resolver_match.url_name == 'simulations' %}active{% endif %}">🔬 Simulations</a>
+            </li>
+            <li class="nav-item">
+                <a href="/software/" class="nav-link {% if request.resolver_match.url_name == 'software' %}active{% endif %}">💾 Software Assets</a>
+            </li>
+            <li class="nav-item">
+                <a href="/tech-support/" class="nav-link {% if request.resolver_match.url_name == 'tech_support' %}active{% endif %}">🛠️ Tech Support</a>
+            </li>
+            <li class="nav-item">
+                <a href="/about/" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">👤 About / Bio</a>
+            </li>
+        </ul>
+        <hr>
+        <div class="footer-text">© 2026 EDDY</div>
+    </div>
+
+    <div class="main-content-wrapper">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
