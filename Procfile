@@ -1,1 +1,0 @@
-web: gunicorn my_personal_website.wsgi
